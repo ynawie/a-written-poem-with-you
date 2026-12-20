@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>a written poem with you</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="Nahanap Kita - Amiel Sol (Official Audio).mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC BUTTON -->
+<button id="musicButton" type="button">
+    ♫ Music: OFF
+</button>
+
+<div class="stars"></div>
+
+<!-- MAIN SCREEN -->
+<div class="scene">
+    <h1>a written poem with you</h1>
+
+    <p class="subtitle">
+        in every star, i hope i find you again...
+    </p>
+
+    <div class="bottle" id="bottle" role="button" tabindex="0" aria-label="Open poem bottle">
+        <div class="cork"></div>
+        <div class="bottle-neck"></div>
+        <div class="bottle-body"></div>
+
+        <div class="inside-message">
+            a written<br>
+            poem<br>
+            for you...
+        </div>
+    </div>
+
+    <p class="instruction">
+        ✧ somewhere, a poem found you... ✧
+    </p>
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay"></div>
+
+<!-- POEM -->
+<div class="paper" id="paper">
+    <div class="paper-content">
+        <div class="date">2026-12-20</div>
+        <h2>hiraya sa gitna ng mga astrolohiya</h2>
+
+        <div class="divider">───── ✧ ─────</div>
+
+        <div class="poem" contenteditable="true" spellcheck="false">
+Naniniwala ka ba sa astrolohiya?
+
+Sa mga bituing tila may sariling kuwento?
+Sa mga planetang patuloy sa pag-ikot,
+at sa mga tandang sinasabing may nakatakdang kapalaran ang bawat tao?
+
+Ako?
+
+Dati, hindi.
+
+Para sa akin, ang mga bituin ay mga ilaw lamang sa kalangitan.
+Magagandang pag masdan tuwing gabi.
+
+marahil...
+
+Nagbabago ang paniniwala ko..
+
+Ngunit simula nang makilala kita, napaisip ako kung may dahilan nga ba bakit tayo pinagtagpo ng mga tala?
+
+Siguro, may mga bagay talagang hindi natin kailangang maintindihan agad.
+May mga pagtatagpong hindi natin inaasahan, ngunit nagiging dahilan para magbago ang ating pananaw.
+
+Kaya kung tatanungin mo ako kung naniniwala na ba ako sa astrolohiya at sa kanilang mga hula,
+ang sagot ko ay marahil oo.
+
+Simula nang dumating ka, naniwala akong may mga pagtatagpong hindi dahil sa pagkakataon lang.
+At kung hindi ka man nakatadhana sa aking mga palad, nagpapasalamat akong minsan ay naging bahagi ka ng aking pagkatao.
+        </div>
+
+        <div class="signature">— astrolohiya</div>
+
+        <button class="close" id="closePoemButton" type="button">
+            fold the poem
+        </button>
+    </div>
+</div>
+
+<script src="music.js"></script>
+<script src="poem.js"></script>
+</body>
+</html>
