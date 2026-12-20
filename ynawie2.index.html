@@ -1,0 +1,462 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Written Love With You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(
+        to bottom,
+        #172c38,
+        #31505a,
+        #627879
+    );
+    font-family: 'Cormorant Garamond', serif;
+}
+
+/* Background stars */
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(white 1px, transparent 1px),
+      radial-gradient(#ffffff88 1px, transparent 1px);
+    background-size: 90px 90px, 130px 130px;
+    background-position: 10px 20px, 50px 70px;
+    opacity: .4;
+}
+
+.scene {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+}
+
+h1 {
+    color: #f4e6cb;
+    font-size: 38px;
+    font-weight: 400;
+    font-style: italic;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #e0d0b5;
+    font-size: 17px;
+    margin-bottom: 55px;
+}
+
+/* Bottle */
+.bottle {
+    position: relative;
+    width: 155px;
+    height: 285px;
+    margin: auto;
+    cursor: pointer;
+    animation: float 3s ease-in-out infinite;
+}
+
+.bottle:hover {
+    filter: brightness(1.15);
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0) rotate(-3deg);
+    }
+    50% {
+        transform: translateY(-18px) rotate(3deg);
+    }
+}
+
+.bottle-body {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 135px;
+    height: 205px;
+    border-radius: 45% 45% 35% 35%;
+    border: 3px solid #b8d4c5;
+    background: linear-gradient(
+        100deg,
+        #d6f1dc44,
+        #b5d6d255,
+        #e9f8e966
+    );
+    box-shadow:
+        inset 10px 0 15px #ffffff33,
+        0 0 20px #c7e8df33;
+}
+
+.bottle-body::after {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 12px;
+    height: 140px;
+    border-radius: 50%;
+    background: #ffffff55;
+    filter: blur(4px);
+}
+
+.bottle-neck {
+    position: absolute;
+    width: 65px;
+    height: 65px;
+    left: 45px;
+    top: 15px;
+    border: 3px solid #b8d4c5;
+    border-bottom: none;
+    background: #c5e5d033;
+}
+
+.cork {
+    position: absolute;
+    width: 55px;
+    height: 28px;
+    background: linear-gradient(#b68a55, #765033);
+    left: 50px;
+    top: 0;
+    border-radius: 5px;
+    border: 2px solid #d1aa75;
+}
+
+.inside-message {
+    position: absolute;
+    z-index: 2;
+    width: 75px;
+    height: 65px;
+    background: #f3e6c9;
+    top: 125px;
+    left: 40px;
+    transform: rotate(-12deg);
+    color: #73563d;
+    font-family: 'Special Elite', cursive;
+    font-size: 10px;
+    padding: 12px 5px;
+    overflow: hidden;
+}
+
+/* Paper popup */
+.paper {
+    position: fixed;
+    z-index: 10;
+    top: 50%;
+    left: 50%;
+    width: min(88%, 520px);
+    height: 0;
+    overflow: hidden;
+    transform: translate(-50%, -50%) scale(.5);
+    opacity: 0;
+    background:
+      radial-gradient(ellipse at top left, #e8e1d5, transparent 50%),
+      #fffdf6;
+    color: #49382b;
+    border: 1px solid #d3c5ad;
+    box-shadow: 0 20px 60px #0008;
+    transition: height 1s ease, opacity .7s, transform 1s;
+}
+
+.paper.show {
+    height: min(75vh, 650px);
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    overflow-y: auto;
+}
+
+.paper-content {
+    padding: 40px 35px;
+    opacity: 0;
+    transition: opacity 1s ease .8s;
+}
+
+.paper.show .paper-content {
+    opacity: 1;
+}
+
+.paper h2 {
+    font-size: 34px;
+    font-weight: 400;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.date {
+    text-align: center;
+    font-family: 'Special Elite', cursive;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #99816b;
+}
+
+.divider {
+    text-align: center;
+    margin: 20px;
+    color: #a58b6c;
+}
+
+.poem {
+    font-size: 19px;
+    line-height: 1.8;
+    text-align: center;
+    white-space: pre-wrap;
+    font-style: italic;
+    outline: none;
+    min-height: 250px;
+}
+
+.signature {
+    text-align: right;
+    font-size: 19px;
+    margin-top: 25px;
+    font-style: italic;
+}
+
+.close {
+    display: block;
+    margin: 25px auto 0;
+    background: #725943;
+    color: white;
+    border: none;
+    padding: 10px 25px;
+    font-family: Georgia, serif;
+    cursor: pointer;
+}
+
+.close:hover {
+    background: #49382b;
+}
+
+.instruction {
+    color: #f3e4c8;
+    margin-top: 35px;
+    font-style: italic;
+    font-size: 17px;
+}
+
+/* Dark overlay */
+.overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    background: #0008;
+    opacity: 0;
+    visibility: hidden;
+    transition: .5s;
+}
+
+.overlay.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Music button */
+#musicButton {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 20;
+    background: #e8d5b5;
+    color: #49382b;
+    border: 1px solid #b99a6d;
+    padding: 10px 16px;
+    border-radius: 25px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 3px 10px #0004;
+}
+
+#musicButton:hover {
+    background: #c8aa7e;
+}
+
+@media(max-width: 500px) {
+    h1 {
+        font-size: 30px;
+    }
+
+    .paper-content {
+        padding: 30px 20px;
+    }
+
+    .poem {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- BACKGROUND MUSIC -->
+<audio id="bgMusic" loop preload="auto">
+    <source src="Nahanap Kita - Amiel Sol (Official Audio).mp3" type="audio/mpeg">
+</audio>
+
+<!-- MUSIC BUTTON -->
+<button id="musicButton" onclick="toggleMusic()">
+    ♫ Music: OFF
+</button>
+
+<div class="stars"></div>
+
+<!-- MAIN SCREEN -->
+<div class="scene">
+
+    <h1>a written poem with you</h1>
+
+    <p class="subtitle">
+        in every star, i hope i find you again...
+    </p>
+
+    <div class="bottle" onclick="openMessage()">
+
+        <div class="cork"></div>
+
+        <div class="bottle-neck"></div>
+
+        <div class="bottle-body"></div>
+
+        <div class="inside-message">
+            a written<br>
+            poem<br>
+            for you...
+        </div>
+
+    </div>
+
+    <p class="instruction">
+        ✧ somewhere, a poem found you... ✧
+    </p>
+
+</div>
+
+<!-- OVERLAY -->
+<div class="overlay" id="overlay" onclick="closeMessage()"></div>
+
+<!-- POEM -->
+<div class="paper" id="paper">
+
+    <div class="paper-content">
+
+        <div class="date">
+            2026-12-20
+        </div>
+
+        <h2>hiraya sa gitna ng mga astrolohiya</h2>
+
+        <div class="divider">
+            ───── ✧ ─────
+        </div>
+
+        <div class="poem" contenteditable="true" spellcheck="false">
+Naniniwala ka ba sa astrolohiya?
+
+Sa mga bituing tila may sariling kuwento?
+Sa mga planetang patuloy sa pag-ikot,
+at sa mga tandang sinasabing may nakatakdang kapalaran ang bawat tao?
+
+Ako?
+
+Dati, hindi.
+
+Para sa akin, ang mga bituin ay mga ilaw lamang sa kalangitan. 
+Magagandang pag masdan tuwing gabi.
+
+marahil...
+
+Nagbabago ang paniniwala ko..
+
+Ngunit simula nang makilala kita, napaisip ako kung may dahilan nga ba bakit tayo pinagtagpo ng mga tala?
+
+Siguro, may mga bagay talagang hindi natin kailangang maintindihan agad. 
+May mga pagtatagpong hindi natin inaasahan, ngunit nagiging dahilan para magbago ang ating pananaw.
+
+Kaya kung tatanungin mo ako kung naniniwala na ba ako sa astrolohiya at sa kanilang mga hula, 
+ang sagot ko ay marahil oo.
+
+Simula nang dumating ka, naniwala akong may mga pagtatagpong hindi dahil sa pagkakataon lang. 
+At kung hindi ka man nakatadhana sa aking mga palad, nagpapasalamat akong minsan ay naging bahagi ka ng aking pagkatao.
+        </div>
+
+        <div class="signature">
+            — astrolohiya
+        </div>
+
+        <button class="close" onclick="closeMessage()">
+            fold the poem
+        </button>
+
+    </div>
+</div>
+
+<script>
+
+const music = document.getElementById("bgMusic");
+const musicButton = document.getElementById("musicButton");
+
+let musicEnabled = false;
+
+function openMessage() {
+
+    document.getElementById("paper").classList.add("show");
+    document.getElementById("overlay").classList.add("show");
+
+}
+
+function closeMessage() {
+
+    document.getElementById("paper").classList.remove("show");
+    document.getElementById("overlay").classList.remove("show");
+
+}
+
+function toggleMusic() {
+
+    if (music.paused) {
+
+        musicEnabled = true;
+        music.volume = 0.5;
+
+        music.play().then(() => {
+            musicButton.innerText = "♫ Music: ON";
+        }).catch(() => {
+            musicButton.innerText = "♫ Try Again";
+        });
+
+    } else {
+
+        musicEnabled = false;
+        music.pause();
+        musicButton.innerText = "♫ Music: OFF";
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
